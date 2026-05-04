@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: msc-app
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_APP_URL
+        value: https://training.msandc.co.uk
+      - key: SUPABASE_URL
+        scope: run
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        scope: run
+        sync: false
+      - key: COACH_EMAILS
+        scope: run
+        sync: false
